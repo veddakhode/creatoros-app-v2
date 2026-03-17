@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-sage: #8FBC8F;
+  --color-pale-yellow: #FFFACD;
+  --color-soft-peach: #FFDAB9;
+  --color-light-blue: #ADD8E6;
+  --color-border: #000000;
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+}
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #000000;
+    --border: #000000;
+  }
+  .dark {
+    --background: #121212;
+    --foreground: #ffffff;
+    --border: #ffffff;
+  }
+  
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply antialiased font-sans;
+  }
+}
+
+@layer utilities {
+  .border-doodle {
+    border: 2px solid var(--border);
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  }
+}
